@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "+WuLVrI5Hsk=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Артём\\Desktop\\лабораторные по ЯП F#\\4 lab\\lab 4 task 1\\lab 4 task 1.fsproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Артём\\.nuget\\packages\\fsharp.core\\10.0.103\\fsharp.core.10.0.103.nupkg.sha512"
+  ],
+  "logs": []
+}
