@@ -3,8 +3,8 @@
   "WorkspaceRootPath": "C:\\Users\\\u0410\u0440\u0442\u0451\u043C\\Desktop\\\u043B\u0430\u0431\u043E\u0440\u0430\u0442\u043E\u0440\u043D\u044B\u0435 \u043F\u043E \u042F\u041F F#\\4 lab 1\\lab 4 t1\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{EF29309F-C67D-44BD-ACA1-5952EC59B3CE}|lab 4 t1.fsproj|c:\\users\\\u0430\u0440\u0442\u0451\u043C\\desktop\\\u043B\u0430\u0431\u043E\u0440\u0430\u0442\u043E\u0440\u043D\u044B\u0435 \u043F\u043E \u044F\u043F f#\\4 lab 1\\lab 4 t1\\program.fs||{8A5AA6CF-46E3-4520-A70A-7393D15233E9}",
-      "RelativeMoniker": "D:0:0:{EF29309F-C67D-44BD-ACA1-5952EC59B3CE}|lab 4 t1.fsproj|solutionrelative:program.fs||{8A5AA6CF-46E3-4520-A70A-7393D15233E9}"
+      "AbsoluteMoniker": "D:0:0:{98783717-AF5C-CE17-8E86-7FE4BAE5A2F8}|lab 4 t1.fsproj|c:\\users\\\u0430\u0440\u0442\u0451\u043C\\desktop\\\u043B\u0430\u0431\u043E\u0440\u0430\u0442\u043E\u0440\u043D\u044B\u0435 \u043F\u043E \u044F\u043F f#\\4 lab 1\\lab 4 t1\\program.fs||{8A5AA6CF-46E3-4520-A70A-7393D15233E9}",
+      "RelativeMoniker": "D:0:0:{98783717-AF5C-CE17-8E86-7FE4BAE5A2F8}|lab 4 t1.fsproj|solutionrelative:program.fs||{8A5AA6CF-46E3-4520-A70A-7393D15233E9}"
     }
   ],
   "DocumentGroupContainers": [
@@ -32,7 +32,7 @@
               "RelativeDocumentMoniker": "Program.fs",
               "ToolTip": "C:\\Users\\\u0410\u0440\u0442\u0451\u043C\\Desktop\\\u043B\u0430\u0431\u043E\u0440\u0430\u0442\u043E\u0440\u043D\u044B\u0435 \u043F\u043E \u042F\u041F F#\\4 lab 1\\lab 4 t1\\Program.fs",
               "RelativeToolTip": "Program.fs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAACcAAAAEAAAAAAAAAA==",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAEwAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-03-17T17:14:24.867Z",
               "EditorCaption": ""

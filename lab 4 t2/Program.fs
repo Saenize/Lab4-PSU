@@ -16,37 +16,53 @@ let printTree tree =
 
     printNode 0 tree
 
-// Функция поиска положительных листьев 
-let getPositiveLeaves (tree: BinaryTree) =
-    let rec fold acc currentTree =
-        match currentTree with
-        | Empty -> acc
-        | Node(value, Empty, Empty) when value > 0 -> value :: acc 
-        | Node(_, Empty, Empty) -> acc 
-        | Node(_, left, right) -> 
-            let accAfter = fold acc left
-            fold accAfter right
-
-    fold [] tree
-    |> List.rev
-
 // Случайное число
 let randInt() =
     let random = System.Random()
     random.Next(-9, 10)
 
+// Функция создания случайного дерева
+let randomTree minDepth maxDepth =
+    let rng = System.Random()
+    let rec build depth =
+        if depth >= maxDepth then
+            Empty
+        else
+            if (rng.Next(0, 2) = 0) && (depth > minDepth) then 
+                Empty
+            else
+                let value = randInt()
+                Node(value, build (depth + 1), build (depth + 1))
+    build 0
+
+let rec foldNode tree f acc =
+    match tree with
+    | Empty -> acc
+    | Node(value, left, right) as node ->
+        let newAcc = f node acc
+        let accLeft = foldNode left f newAcc
+        foldNode right f accLeft
+
+let getPositiveLeaves tree : int list =
+    foldNode tree
+        (fun node acc ->
+            match node with
+            | Node(value, Empty, Empty) when value > 0 -> value :: acc
+            | _ -> acc)
+        []
+
+
 [<EntryPoint>] 
 let main args =  
-    let tree =
-        Node(randInt(),
-        Node(randInt(),
-            Node(randInt(), Empty, Empty),
-            Empty),
-        Node(randInt(),
-            Node(randInt(), Empty, Empty),
-            Node(randInt(), Empty, Empty)))
+    let tree = randomTree 2 4
     printfn "Исходное дерево:"
     printTree tree
-    let positiveArray = getPositiveLeaves tree
-    printfn "Список положительных листьев: %A" positiveArray
+
+
+
+    let positiveList = getPositiveLeaves tree
+    printf "Список положительных листьев дерева: %A" positiveList
+// Результат: 3
+    //printfn "Список положительных листьев: %A" positiveNumbers;
+    //for 
     0

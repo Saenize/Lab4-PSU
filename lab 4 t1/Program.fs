@@ -16,23 +16,6 @@ let printTree tree =
 
     printNode 0 tree
 
-
-// Функция замены первого символа в каждом узле дерева
-let replaceFirstChar newChar tree =
-    let replaceInString str =
-        if String.length str = 0 then
-            str
-        else
-            string newChar + str.[1..]
-
-    let rec mapTree tree =
-        match tree with
-        | Empty -> Empty
-        | Node(value, left, right) ->
-            Node(replaceInString value, mapTree left, mapTree right)
-
-    mapTree tree
-
 // Функция создания случайной строки
 let randString() =
     let rng = Random()
@@ -45,6 +28,33 @@ let randString() =
     // Генерируем строку
     Array.init length (fun _ -> charArray.[rng.Next(charArray.Length)])
     |> String
+
+// Функция создания случайного дерева
+let randomTree minDepth maxDepth =
+    let rng = System.Random()
+    let rec build depth =
+        if depth >= maxDepth then
+            Empty
+        else
+            if (rng.Next(0, 2) = 0) && (depth > minDepth) then 
+                Empty
+            else
+                let value = randString()
+                Node(value, build (depth + 1), build (depth + 1))
+    build 0
+
+
+let replaceInString newChar str =
+        if String.length str = 0 then
+            str
+        else
+            string newChar + str.[1..]
+
+let rec mapTree f tree =
+    match tree with
+    | Empty -> Empty
+    | Node(value, left, right) ->
+        Node(f value, mapTree f left, mapTree f right)
 
 // Функция проверки ввода символа
 let isValidChar (input: string) =
@@ -66,18 +76,10 @@ let rec getValidInput () =
 [<EntryPoint>] 
 let main args =  
     let inputChar = getValidInput()
-    let tree =
-        Node(randString(),
-        Node(randString(),
-            Node(randString(), Empty, Empty),
-            Empty),
-        Node(randString(),
-            Node(randString(), Empty, Empty),
-            Node(randString(), Empty, Empty)))
-
+    let tree = randomTree 1 3
     printfn "Исходное дерево:"
     printTree tree
-    let newTree = replaceFirstChar inputChar tree
+    let newTree = mapTree (replaceInString inputChar) tree
     printfn "Дерево после замены:"
     printTree newTree
     0
